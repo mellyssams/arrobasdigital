@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARROBA Soluções Digitais | Seu Próximo Nível Digital</title>
+
+    <link rel="icon" type="image/png" href="logo2.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --cor-destaque: #00BFFF;
+            --cor-primaria: #000000;
+            --cor-secundaria: #ffffff;
+            --cor-texto: #333333;
+            --cor-whatsapp: #25d366;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cor-secundaria);
+            color: var(--cor-texto);
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        .navbar-custom {
+            background-color: var(--cor-primaria);
+            border-bottom: 2px solid var(--cor-destaque);
+        }
+        .navbar-custom .nav-link {
+            color: var(--cor-secundaria);
+            transition: color 0.3s ease;
+        }
+        .navbar-custom .nav-link:hover {
+            color: var(--cor-destaque);
+        }
+        .navbar-logo {
+            max-height: 40px;
+            width: auto;
+        }
+        .btn-arroba {
+            background-color: var(--cor-destaque);
+            color: var(--cor-primaria);
+            font-weight: bold;
+            padding: 12px 25px;
+            border-radius: 0;
+            box-shadow: 3px 3px 0px var(--cor-primaria); 
+            transition: all 0.3s ease;
+            border: 2px solid var(--cor-destaque);
+        }
+        .btn-arroba:hover {
+            background-color: var(--cor-primaria);
+            color: var(--cor-secundaria);
+            border: 2px solid var(--cor-destaque);
+            box-shadow: 3px 3px 0px var(--cor-destaque);
+        }
+        .hero-section {
+            background-color: var(--cor-primaria);
+            color: var(--cor-secundaria);
+            padding: 100px 0;
+            border-bottom: 5px solid var(--cor-destaque);
+        }
+        .section-content {
+            padding: 80px 0;
+        }
+        .card-solucao {
+            border: none;
+            border-bottom: 4px solid var(--cor-primaria);
+            transition: border-bottom 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .card-solucao:hover {
+            border-bottom: 4px solid var(--cor-destaque);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        .icon-destaque {
+            color: var(--cor-destaque);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- BOTÃO WHATSAPP MAIOR COM NOTIFICAÇÃO --- */
+        .whatsapp-container {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 1000;
+        }
+
+        .whatsapp-float {
+            width: 70px; /* Aumentado */
+            height: 70px; /* Aumentado */
+            background-color: var(--cor-whatsapp);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px; /* Ícone maior */
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* Notificação em Vermelho */
+        .whatsapp-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 22px;
+            height: 22px;
+            background-color: #ff0000;
+            color: white;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            color: #FFF;
+            transform: scale(1.1);
+        }
+
+        /* Animação para chamar atenção */
+        @keyframes pulse-red {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .whatsapp-badge {
+            animation: pulse-red 2s infinite ease-in-out;
+        }
+
+        @media screen and (max-width: 767px) {
+            .whatsapp-container { bottom: 20px; right: 20px; }
+            .whatsapp-float { width: 60px; height: 60px; font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+           <a class="navbar-brand" href="#">
+                <img src="logo.png" alt="ARROBA Soluções Digitais Logo" class="navbar-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#solucoes">Soluções</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quem-somos">Quem Somos</a></li>
+                     </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-3 mb-4 fw-bolder">Seu Negócio Precisa de um Plano. <br> Não de Sorte.</h1>
+            <p class="lead mb-5">Pare de chutar e comece a escalar.</p>
+            <a href="#formulario" class="btn btn-lg btn-arroba shadow-lg">QUERO UM DIAGNÓSTICO ESTRATÉGICO 🎯</a>
+        </div>
+    </header>
+
+    <section id="solucoes" class="section-content bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Nossas Soluções Digitais</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card card-solucao p-4 h-100 text-center">
+                        <i class="fas fa-bullseye icon-destaque"></i>
+                        <h4 class="card-title fw-bold">Tráfego Pago</h4>
+                        <p class="card-text">Máquina de clientes com estratégia de Meta e Google Ads.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-solucao p-4 h-100 text-center">
+                        <i class="fas fa-rocket icon-destaque"></i>
+                        <h4 class="card-title fw-bold">Gestão de Mídias</h4>
+                        <p class="card-text">Transformamos seu feed em autoridade e vendas.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-solucao p-4 h-100 text-center">
+                        <i class="fas fa-paint-brush icon-destaque"></i>
+                        <h4 class="card-title fw-bold">Design & Branding</h4>
+                        <p class="card-text">Design sofisticado que posiciona sua marca no alto valor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="formulario" class="section-content" style="background-color: #f7f7f7;">
+        <div class="container">
+            <h2 class="text-center mb-5">Transforme Dúvida em Ação.</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form action="https://formspree.io/f/xwpapbjr" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nome:</label>
+                            <input type="text" class="form-control" name="Nome" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Whatsapp:</label>
+                            <input type="telefone" class="form-control" name="Whatsapp" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Serviço desejado:</label>
+                            <input type="text" class="form-control" name="Desafio" required>
+                        </div>
+                        <button type="submit" class="btn btn-lg btn-arroba w-100">QUERO A ANÁLISE DO ESTRATEGISTA 🚀</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 mt-5" style="background-color: var(--cor-primaria); color: var(--cor-secundaria);">
+        <div class="container text-center">
+            <small>&copy; 2026 ARROBA Soluções Digitais.</small>
+        </div>
+    </footer>
+
+    <div class="whatsapp-container">
+        <a href="https://wa.me/553172266117?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20diagnóstico." 
+           class="whatsapp-float" 
+           target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span class="whatsapp-badge">1</span>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
